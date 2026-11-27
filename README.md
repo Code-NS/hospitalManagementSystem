@@ -6,6 +6,10 @@ A robust, enterprise-grade backend application for hospital management built wit
 
 ## 🚀 Features
 
+- **RESTful API & Exception Handling**:
+  - Full CRUD REST API for Patients under `/api/v1/patients`.
+  - Global error handling with `@RestControllerAdvice` and standard error responses.
+  - Interface-based & DTO-based projections exposed via API endpoints.
 - **Entity Relationships & JPA Mappings**:
   - `Patient` ↔ `Insurance`: One-to-One bidirectional mapping with cascade and orphan removal.
   - `Patient` ↔ `Appointment`: One-to-Many relationship.
@@ -47,6 +51,8 @@ src
 │   │       └── coding
 │   │           └── springbootweb
 │   │               ├── SpringBootWebApplication.java
+│   │               ├── controller
+│   │               │   └── PatientController.java
 │   │               ├── dto
 │   │               │   ├── BloodGroupStats.java
 │   │               │   ├── CPatientInfo.java
@@ -59,6 +65,9 @@ src
 │   │               │   ├── Patient.java
 │   │               │   └── type
 │   │               │       └── BloodGroupType.java
+│   │               ├── exception
+│   │               │   ├── GlobalExceptionHandler.java
+│   │               │   └── ResourceNotFoundException.java
 │   │               ├── repository
 │   │               │   ├── AppointmentRepository.java
 │   │               │   ├── DepartmentRepository.java
@@ -80,6 +89,34 @@ src
                     ├── SpringBootWebApplicationTests.java
                     ├── InsuranceTests.java
                     └── PatientServiceTest.java
+```
+
+---
+
+## 📡 REST API Endpoints
+
+### Patient Endpoints (`/api/v1/patients`)
+
+| Method | Endpoint | Description | Status Code |
+|---|---|---|---|
+| `GET` | `/api/v1/patients` | Retrieve all patients | `200 OK` |
+| `GET` | `/api/v1/patients/{id}` | Retrieve patient by ID | `200 OK` / `404 Not Found` |
+| `GET` | `/api/v1/patients/info` | Retrieve lightweight patient projection (ID & Name) | `200 OK` |
+| `GET` | `/api/v1/patients/blood-group-stats` | Retrieve aggregate count per blood group | `200 OK` |
+| `POST` | `/api/v1/patients` | Create a new patient record | `201 Created` |
+| `DELETE` | `/api/v1/patients/{id}` | Delete a patient by ID | `204 No Content` / `404 Not Found` |
+
+#### Sample Request: Create Patient
+```bash
+curl -X POST http://localhost:8080/api/v1/patients \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Nikita Shrotriya",
+    "gender": "FEMALE",
+    "birthDate": "1998-05-10",
+    "email": "nikita@example.com",
+    "bloodGroup": "O_POSITIVE"
+  }'
 ```
 
 ---

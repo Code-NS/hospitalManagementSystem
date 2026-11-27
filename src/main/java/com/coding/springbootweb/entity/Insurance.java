@@ -1,5 +1,6 @@
 package com.coding.springbootweb.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -35,6 +36,7 @@ public class Insurance {
 
     @OneToOne(mappedBy = "insurance")
     @ToString.Exclude
+    @JsonIgnore
     private Patient patient; // inverse side
 
 }
